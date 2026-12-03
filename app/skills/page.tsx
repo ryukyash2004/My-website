@@ -18,6 +18,18 @@ interface SkillCategory {
   skills: Skill[];
 }
 
+const certificateSkillIcon = (
+  <svg className="w-8 h-8 text-zinc-700 dark:text-zinc-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 3v6m0 0 5 3m-5-3-5 3m5 0v6m0 0-5 3m5-3 5 3" />
+    <circle cx="12" cy="3" r="2" />
+    <circle cx="7" cy="12" r="2" />
+    <circle cx="17" cy="12" r="2" />
+    <circle cx="12" cy="18" r="2" />
+    <circle cx="7" cy="21" r="2" />
+    <circle cx="17" cy="21" r="2" />
+  </svg>
+);
+
 export default function SkillsPage() {
   const categories: SkillCategory[] = [
     {
@@ -32,6 +44,12 @@ export default function SkillsPage() {
               <path d="M11.968 0C5.394 0 5.61 5.753 5.61 5.753l1.178 1.588s4.116-.508 5.727.026c1.611.534 2.502 1.637 2.502 3.195 0 1.558-1.077 2.802-2.585 3.097-1.508.295-5.322.076-5.322.076l-1.127 1.688s-.216 5.253 6.002 5.584c6.218.332 6.577-4.417 6.577-4.417s.467-5.066-.35-7.39c-.818-2.325-2.73-3.66-4.526-3.66h-.518V2.193S15.688.083 11.968 0zM8.88 2.22a.965.965 0 1 1 0 1.93.965.965 0 0 1 0-1.93zM6.02 9.071c-6.218-.331-6.578 4.417-6.578 4.417s-.466 5.065.351 7.39c.818 2.324 2.73 3.66 4.526 3.66h.518v3.428s.328 2.11 4.048 2.192c3.72.083 3.504-5.67 3.504-5.67l-1.178-1.671s-4.116.508-5.727-.026c-1.611-.534-2.502-1.637-2.502-3.195 0-1.558 1.077-2.802 2.585-3.098 1.508-.295 5.322-.075 5.322-.075l1.127-1.688s.216-5.253-6.002-5.584zm3.088 18.286a.965.965 0 1 1 0-1.93.965.965 0 0 1 0 1.93z" />
             </svg>
           ),
+        },
+        {
+          name: "Python Programming",
+          description: "Applying Python programming concepts covered in the Generative AI with Large Language Models course.",
+          rating: 3,
+          icon: certificateSkillIcon,
         },
         {
           name: "TypeScript",
@@ -169,8 +187,121 @@ export default function SkillsPage() {
       ],
     },
     {
+      categoryName: "Project Management",
+      skills: [
+        {
+          name: "Change Management",
+          description: "Understanding how to support organizational change throughout a project.",
+          rating: 3,
+          icon: certificateSkillIcon,
+        },
+        {
+          name: "Project Management",
+          description: "Applying foundational project management practices from project initiation through delivery.",
+          rating: 3,
+          icon: certificateSkillIcon,
+        },
+        {
+          name: "Project Planning",
+          description: "Defining project goals, scope, tasks, schedules, and resources.",
+          rating: 3,
+          icon: certificateSkillIcon,
+        },
+        {
+          name: "Strategic Thinking",
+          description: "Connecting project decisions and outcomes to broader organizational goals.",
+          rating: 3,
+          icon: certificateSkillIcon,
+        },
+        {
+          name: "Project Management Life Cycle",
+          description: "Understanding the phases of a project from initiation and planning to execution and closure.",
+          rating: 3,
+          icon: certificateSkillIcon,
+        },
+        {
+          name: "Organizational Structure",
+          description: "Recognizing how organizational structures influence project roles and collaboration.",
+          rating: 3,
+          icon: certificateSkillIcon,
+        },
+        {
+          name: "Program Management",
+          description: "Understanding how related projects can be coordinated to achieve shared objectives.",
+          rating: 3,
+          icon: certificateSkillIcon,
+        },
+      ],
+    },
+    {
       categoryName: "AI / Machine Learning",
       skills: [
+        {
+          name: "Model Deployment",
+          description: "Understanding the steps involved in deploying machine learning models for use.",
+          rating: 3,
+          icon: certificateSkillIcon,
+        },
+        {
+          name: "Model Training",
+          description: "Understanding how large language models are trained and adapted for tasks.",
+          rating: 3,
+          icon: certificateSkillIcon,
+        },
+        {
+          name: "Machine Learning",
+          description: "Applying machine learning concepts to model development and evaluation.",
+          rating: 3,
+          icon: certificateSkillIcon,
+        },
+        {
+          name: "Model Optimization",
+          description: "Understanding techniques for improving model performance and efficiency.",
+          rating: 3,
+          icon: certificateSkillIcon,
+        },
+        {
+          name: "Model Evaluation",
+          description: "Assessing model quality and performance using appropriate evaluation approaches.",
+          rating: 3,
+          icon: certificateSkillIcon,
+        },
+        {
+          name: "Fine-tuning",
+          description: "Understanding how pretrained language models can be adapted to specific tasks.",
+          rating: 3,
+          icon: certificateSkillIcon,
+        },
+        {
+          name: "Generative AI",
+          description: "Understanding generative AI concepts and large language model use cases.",
+          rating: 3,
+          icon: certificateSkillIcon,
+        },
+        {
+          name: "Generative Model Architectures",
+          description: "Learning about the architectures and components behind generative language models.",
+          rating: 3,
+          icon: certificateSkillIcon,
+        },
+        {
+          name: "Large Language Modeling",
+          description: "Understanding the development, training, and use of large language models.",
+          rating: 3,
+          icon: certificateSkillIcon,
+        },
+        {
+          name: "LLM Application",
+          description: "Exploring how large language models can be integrated into applications.",
+          rating: 3,
+          icon: certificateSkillIcon,
+        },
+        {
+          name: "Reinforcement Learning",
+          description: "Understanding reinforcement learning concepts used in language model alignment.",
+          rating: 3,
+          icon: certificateSkillIcon,
+        },
         {
           name: "Gemini AI",
           description: "Integrating Gemini LLMs into backend services using prompt engineering, structured JSON outputs, and agents.",

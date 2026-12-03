@@ -13,6 +13,22 @@ interface Certificate {
 
 const certificatesData: Certificate[] = [
   {
+    id: 9,
+    title: "Generative AI with Large Language Models",
+    issuer: "DeepLearning.AI and Amazon Web Services (via Coursera)",
+    date: "Issued: Dec 2026",
+    image: "/certificates/Coursera BEUQ4VJC9UBS_Generative Ai with Large language models.jpg",
+    description: "Course certificate covering large language model applications, generative model architectures, training and fine-tuning, evaluation, optimization, deployment, and reinforcement learning.",
+  },
+  {
+    id: 8,
+    title: "Foundations of Project Management",
+    issuer: "Google (via Coursera)",
+    date: "Issued: Nov 2026",
+    image: "/certificates/Coursera PKV9V103ZM0D_Foundations of Project Manegement.jpg",
+    description: "Course certificate covering project management fundamentals, planning, the project life cycle, organizational structures, change management, and program management.",
+  },
+  {
     id: 1,
     title: "International Journal Publication Certification",
     issuer: "International Journal of Scientific Research in Engineering and Management (IJSREM)",
@@ -29,14 +45,6 @@ const certificatesData: Certificate[] = [
     description: "Conducted under the ISRO START Program (Space Science and Technology Awareness Training), covering principles of satellite payloads, applications, and space exploration.",
   },
   {
-    id: 3,
-    title: "Artificial Intelligence in Industry and Management",
-    issuer: "NPTEL (National Programme on Technology Enhanced Learning)",
-    date: "Issued: Jan 2024",
-    image: "/certificates/NPTELArtificialIntelligenceinIndusttrialandManagement.png",
-    description: "Advanced course and certification in AI principles, search strategies, machine learning algorithms, and operational optimization in industrial contexts.",
-  },
-  {
     id: 4,
     title: "Robotic Enterprise Framework (REFramework)",
     issuer: "UiPath Academy",
@@ -51,6 +59,14 @@ const certificatesData: Certificate[] = [
     date: "Issued: Feb 2024",
     image: "/certificates/Advanced Data Manipulation with Studio_UIpath.png",
     description: "Advanced curriculum covering complex data manipulation techniques, regular expressions, collection types, DataTable operations, and debugging in UiPath Studio.",
+  },
+  {
+    id: 3,
+    title: "Artificial Intelligence in Industry and Management",
+    issuer: "NPTEL (National Programme on Technology Enhanced Learning)",
+    date: "Issued: Jan 2024",
+    image: "/certificates/NPTELArtificialIntelligenceinIndusttrialandManagement.png",
+    description: "Advanced course and certification in AI principles, search strategies, machine learning algorithms, and operational optimization in industrial contexts.",
   },
   {
     id: 7,

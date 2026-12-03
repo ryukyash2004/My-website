@@ -19,8 +19,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio | Wireframe",
-  description: "A clean, modern multi-page portfolio wireframe",
+  title: "Abhishek Swarnakar | Developer Portfolio",
+  description: "Explore the projects, skills, and certificates of Abhishek Kumar Swarnakar, a software developer.",
 };
 
 export default function RootLayout({
