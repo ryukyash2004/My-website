@@ -4,18 +4,44 @@ import React, { useState } from "react";
 
 export default function Contact() {
   const [formState, setFormState] = useState({ name: "", email: "", message: "" });
+  const [website, setWebsite] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate API submission
-    setTimeout(() => {
+    setErrorMessage("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formState, website }),
+      });
+
+      if (response.ok) {
+        setFormState({ name: "", email: "", message: "" });
+        setWebsite("");
+        setSubmitted(true);
+        return;
+      }
+
+      const result: unknown = await response.json().catch(() => null);
+      const message =
+        typeof result === "object" &&
+        result !== null &&
+        "error" in result &&
+        typeof result.error === "string"
+          ? result.error
+          : "Your message could not be sent. Please try again.";
+      setErrorMessage(message);
+    } catch {
+      setErrorMessage("Unable to reach the contact service. Please check your connection and try again.");
+    } finally {
       setIsSubmitting(false);
-      setSubmitted(true);
-      setFormState({ name: "", email: "", message: "" });
-    }, 1200);
+    }
   };
 
   return (
@@ -58,10 +84,12 @@ export default function Contact() {
             </label>
             <input
               id="name"
+              name="name"
               type="text"
               required
+              maxLength={100}
               value={formState.name}
-              onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+              onChange={(e) => setFormState((current) => ({ ...current, name: e.target.value }))}
               placeholder="e.g. John Doe"
               className="w-full px-4 py-3 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm placeholder:text-zinc-400 dark:placeholder:text-zinc-650 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 dark:focus:border-purple-400 dark:focus:ring-purple-400/20 transition-all duration-200 text-zinc-900 dark:text-zinc-50 outline-none"
             />
@@ -74,10 +102,12 @@ export default function Contact() {
             </label>
             <input
               id="email"
+              name="email"
               type="email"
               required
+              maxLength={254}
               value={formState.email}
-              onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+              onChange={(e) => setFormState((current) => ({ ...current, email: e.target.value }))}
               placeholder="e.g. john@example.com"
               className="w-full px-4 py-3 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm placeholder:text-zinc-400 dark:placeholder:text-zinc-650 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 dark:focus:border-purple-400 dark:focus:ring-purple-400/20 transition-all duration-200 text-zinc-900 dark:text-zinc-50 outline-none"
             />
@@ -90,14 +120,35 @@ export default function Contact() {
             </label>
             <textarea
               id="message"
+              name="message"
               required
               rows={5}
+              maxLength={5000}
               value={formState.message}
-              onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+              onChange={(e) => setFormState((current) => ({ ...current, message: e.target.value }))}
               placeholder="Type your message details here..."
               className="w-full px-4 py-3 rounded-lg border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm placeholder:text-zinc-400 dark:placeholder:text-zinc-650 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 dark:focus:border-purple-400 dark:focus:ring-purple-400/20 transition-all duration-200 text-zinc-900 dark:text-zinc-50 resize-none outline-none"
             />
           </div>
+
+          <div className="absolute -left-[9999px]" aria-hidden="true">
+            <label htmlFor="website">Leave this field empty</label>
+            <input
+              id="website"
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+            />
+          </div>
+
+          {errorMessage && (
+            <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+              {errorMessage}
+            </p>
+          )}
 
           {/* Submit button */}
           <button
@@ -113,6 +164,8 @@ export default function Contact() {
                 </svg>
                 Sending...
               </>
+            ) : errorMessage ? (
+              "Try Again"
             ) : (
               "Submit Message"
             )}

@@ -58,7 +58,7 @@ export default function Home() {
                 <span className="h-1.5 w-1.5 rounded-full bg-zinc-600 dark:bg-zinc-400"></span>
               </span>
               <span className="text-xs font-semibold text-zinc-400 block mb-1">2022 — 2026</span>
-              <h3 className="font-bold text-lg leading-tight"> Bachelor of Science in Computer Science</h3>
+              <h3 className="font-bold text-lg leading-tight"> Bachelor of Engineering in Computer Science</h3>
               <p className="text-sm text-zinc-500">Amity University Chattishgarh / Raipur </p>
             </div>
 
