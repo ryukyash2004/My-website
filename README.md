@@ -18,6 +18,10 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Resume Download
+
+Put resume PDFs in `public/pdfs`. The home page selects the most recently modified PDF in that folder and downloads it as `Abhishek_Resume.pdf`. After adding or replacing a PDF, rebuild and redeploy the site so the download link points to the latest file.
+
 ## Contact Form Email
 
 The contact form sends submissions through [Resend](https://resend.com) from the server. To enable email locally:

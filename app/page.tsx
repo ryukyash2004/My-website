@@ -1,7 +1,27 @@
+import { readdir, stat } from "node:fs/promises";
+import { join } from "node:path";
 import InteractiveAvatar from "./components/InteractiveAvatar";
 import Link from "next/link";
 
-export default function Home() {
+async function getLatestResumePdf() {
+  const resumeDirectory = join(process.cwd(), "public", "pdfs");
+  const entries = await readdir(resumeDirectory, { withFileTypes: true });
+  const pdfEntries = entries.filter((entry) => entry.isFile() && /\.pdf$/i.test(entry.name));
+
+  const files = await Promise.all(
+    pdfEntries.map(async (entry) => ({
+      name: entry.name,
+      modifiedAt: (await stat(join(resumeDirectory, entry.name))).mtimeMs,
+    })),
+  );
+
+  files.sort((a, b) => b.modifiedAt - a.modifiedAt || a.name.localeCompare(b.name));
+  return files[0]?.name;
+}
+
+export default async function Home() {
+  const resumePdf = await getLatestResumePdf();
+
   return (
     <div className="space-y-20 py-8">
       {/* 1. Hero Section */}
@@ -223,16 +243,22 @@ export default function Home() {
           Download my comprehensive resume outlining my technical skill set, full project experience, and academic details.
         </p>
         <div className="pt-2">
-          <a
-            href="/pdfs/resume.pdf"
-            download="Abhishek_Resume.pdf"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white/40 backdrop-blur-md dark:bg-zinc-950/40 font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors text-sm cursor-pointer"
-          >
-            <span>Download Resume PDF</span>
-            <svg className="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-          </a>
+          {resumePdf ? (
+            <a
+              href={`/pdfs/${encodeURIComponent(resumePdf)}`}
+              download="Abhishek_Resume.pdf"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white/40 backdrop-blur-md dark:bg-zinc-950/40 font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors text-sm cursor-pointer"
+            >
+              <span>Download Resume PDF</span>
+              <svg className="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+            </a>
+          ) : (
+            <p className="text-sm text-zinc-500 dark:text-zinc-400">
+              Resume PDF is not available right now.
+            </p>
+          )}
         </div>
       </section>
     </div>
