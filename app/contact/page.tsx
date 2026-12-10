@@ -215,7 +215,7 @@ export default function Contact() {
             </svg>
           </a>
           <a
-            href="mailto:abhishek.business.acc01@gmail.com"
+            href="mailto:abhishekswarnakar1472@gmail.com"
             className="w-10 h-10 rounded-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors shadow-sm"
             title="Email"
           >
@@ -224,6 +224,14 @@ export default function Contact() {
             </svg>
           </a>
         </div>
+        <p className="flex items-center justify-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.2 3.6a1 1 0 01-.5 1.21l-2.2 1.1a11 11 0 005.67 5.67l1.1-2.2a1 1 0 011.21-.5l3.6 1.2a1 1 0 01.68.95V18a2 2 0 01-2 2h-1C9.27 20 4 14.73 4 8V5z" />
+          </svg>
+          <a href="tel:+917987399373" className="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">
+            +91 7987399373
+          </a>
+        </p>
       </div>
     </div>
   );

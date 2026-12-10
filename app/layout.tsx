@@ -151,6 +151,16 @@ export default function RootLayout({
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </a>
+              <a
+                href="tel:+917987399373"
+                className="hover:text-zinc-600 dark:hover:text-zinc-200 transition-colors"
+                title="Call +91 7987399373"
+                aria-label="Call +91 7987399373"
+              >
+                <svg className="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.2 3.6a1 1 0 01-.5 1.21l-2.2 1.1a11 11 0 005.67 5.67l1.1-2.2a1 1 0 011.21-.5l3.6 1.2a1 1 0 01.68.95V18a2 2 0 01-2 2h-1C9.27 20 4 14.73 4 8V5z" />
+                </svg>
+              </a>
             </div>
           </div>
         </footer>

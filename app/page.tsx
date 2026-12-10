@@ -224,7 +224,7 @@ export default function Home() {
         </p>
         <div className="pt-2">
           <a
-            href="https://drive.google.com/file/d/17gd_tgwLZ7341q5qUDUNpRJ9e6CAwa6P/view?usp=sharing"
+            href="/pdfs/resume.pdf"
             download="Abhishek_Resume.pdf"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white/40 backdrop-blur-md dark:bg-zinc-950/40 font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors text-sm cursor-pointer"
           >
